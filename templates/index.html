@@ -3,71 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Handwriting Character Recognition</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: #f4f6f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-        .container {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 450px;
-            width: 90%;
-        }
-        h1 {
-            color: #2c3e50;
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-        p.subtitle {
-            color: #7f8c8d;
-            font-size: 14px;
-            margin-bottom: 24px;
-        }
-        input[type="file"] {
-            margin-bottom: 16px;
-        }
-        button {
-            background: #3498db;
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 15px;
-        }
-        button:hover {
-            background: #2980b9;
-        }
-        .result {
-            margin-top: 24px;
-            padding: 20px;
-            background: #ecf9f1;
-            border-radius: 12px;
-        }
-        .result img {
-            max-width: 200px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
-        .predicted-char {
-            font-size: 48px;
-            font-weight: bold;
-            color: #27ae60;
-        }
-        .confidence {
-            color: #7f8c8d;
-            font-size: 14px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="container">
