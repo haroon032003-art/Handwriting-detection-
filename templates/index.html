@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Handwriting Character Recognition</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+        }
+        h1 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        p.subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        input[type="file"] {
+            margin-bottom: 16px;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 24px;
+            padding: 20px;
+            background: #ecf9f1;
+            border-radius: 12px;
+        }
+        .result img {
+            max-width: 200px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .predicted-char {
+            font-size: 48px;
+            font-weight: bold;
+            color: #27ae60;
+        }
+        .confidence {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Handwritten Character Recognition</h1>
+        <p class="subtitle">Upload a photo of a single handwritten letter or digit</p>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required><br>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            {% if image_path %}
+            <img src="/{{ image_path }}" alt="Uploaded image">
+            {% endif %}
+            <div class="predicted-char">{{ prediction }}</div>
+            {% if confidence %}
+            <div class="confidence">Confidence: {{ confidence }}%</div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
